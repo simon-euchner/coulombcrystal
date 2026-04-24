@@ -744,32 +744,3 @@ class IonCrystal(CoulombCrystal):
         ax.set_zlabel("Z [um]")
         ax.set_aspect("equal")
         pyplot.show()
-
-
-
-### Example
-if __name__ == "__main__":
-
-    ### Settings
-    N = 3 # Number of ions
-    M = 88 # Mass of Strontium isotope without isospin
-    q = 1 # Charge of a singly-ionised Strontium atom
-    w = 1 # Frequency scale in units of 2pi*MHz
-    wx = 1.45 # Radial trapping frequency in units of w
-    wy = None # 'Freeze out' y-direction
-    wz = 1 # Axial trapping frequency in units of w
-
-    ### Initialise ion crystal
-    c = IonCrystal(N, M, q, w, wx, wy, wz)
-
-    ### Print cold trapped ion Coulomb crystal
-    print(c)
-
-    ### Compute equilibrium positions and plot cold trapped ion Coulomb crystal
-    c.equilibrium_positions(order="axial")
-    c.show_crystal()
-
-    ### Compute collective modes and visualise them
-    _, _, O = c.HessV(c.R0)
-    for which in range(1, c.N*c.dim+1):
-        c.show_mode(which, O)
